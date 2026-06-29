@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: banco-postgres
+    environment:
+      POSTGRES_DB: ejbdb
+      POSTGRES_USER: ejbuser
+      POSTGRES_PASSWORD: ejbpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: banco-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # Painel de administração
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
